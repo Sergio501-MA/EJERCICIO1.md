@@ -1,0 +1,15 @@
+# Ejercicio 1 - MultipleOps.operar()
+
+```mermaid
+flowchart TD
+    A[INICIO] --> B{array1 == null OR array2 == null?}
+    B -->|SÍ| C[throw NullPointerException]
+    B -->|NO| D{array1.length == 0 OR array2.length == 0?}
+    D -->|SÍ| E[return; array1 sin cambios]
+    D -->|NO| F[maxLongitud = Math.max(array1.length, array2.length)]
+    F --> G{i < maxLongitud?}
+    G -->|NO| Z[FIN]
+    G -->|SÍ| H[array1[i % maxLongitud] *= array2[i % maxLongitud]]
+    H --> G
+    C --> Z
+    E --> Z
